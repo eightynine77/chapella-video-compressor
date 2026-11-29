@@ -1,10 +1,10 @@
 ﻿using System;
-using Microsoft.WindowsAPICodePack.Dialogs;
-using System.Windows.Forms;
 using System.Diagnostics;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Windows.Forms;
+using testProgramCsharp;
 
 namespace chapella_video_compressor
 {
@@ -143,13 +143,11 @@ namespace chapella_video_compressor
                 return;
             }
 
-            CommonOpenFileDialog dialog = new CommonOpenFileDialog();
-            dialog.IsFolderPicker = true;
-            dialog.Title = "select sestination folder";
-            if (dialog.ShowDialog() == CommonFileDialogResult.Ok)
+            string folder = FolderPicker.PickFolder("select sestination folder");
+            if (folder != null)
             {
                 string fileName = Path.GetFileName(videoToCompressTxt.Text);
-                videoCompressDestinationFolderTxt.Text = Path.Combine(dialog.FileName, fileName);
+                videoCompressDestinationFolderTxt.Text = Path.Combine(folder, fileName);
             }
         }
 
